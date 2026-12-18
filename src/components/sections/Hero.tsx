@@ -71,16 +71,16 @@ export function Hero() {
             transition={{ duration: 0.7, delay: 0.15, ease: "easeOut" }}
             className="lg:col-span-5 relative flex justify-center items-center mt-12 lg:mt-0"
           >
-            <div className="relative w-full max-w-[400px] sm:max-w-[440px] aspect-[3/4] flex items-center justify-center">
+            <div className="relative w-full max-w-[520px] aspect-[16/9] flex items-center justify-center my-6">
               
               {/* Portrait Frame */}
-              <div className="relative z-10 w-full h-full rounded-[36px] overflow-hidden shadow-[0_25px_60px_rgba(0,0,0,0.45)] border border-white/15 bg-black/20 backdrop-blur-sm">
+              <div className="relative z-10 w-full h-full rounded-[28px] overflow-hidden shadow-[0_25px_60px_rgba(0,0,0,0.45)] border border-white/15 bg-black/20 backdrop-blur-sm">
                 <Image 
                   src="/hero-portrait.jpg"
                   alt="Vinod Patel - Chief Product Officer"
                   fill
                   priority
-                  sizes="(max-width: 1024px) 85vw, 440px"
+                  sizes="(max-width: 1024px) 90vw, 520px"
                   className="object-cover object-center"
                 />
               </div>
@@ -90,7 +90,7 @@ export function Hero() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.5 }}
-                className="absolute top-[8%] -left-[10%] md:-left-[8%] z-20 pointer-events-auto"
+                className="absolute -top-5 -left-2 md:-left-6 z-20 pointer-events-auto"
               >
                 <div className="bg-white/85 backdrop-blur-md px-4 py-2.5 rounded-full border border-black/10 flex items-center gap-3 shadow-[0_8px_30px_rgb(0,0,0,0.08)]">
                   <Monitor size={16} className="text-black" />
@@ -103,7 +103,7 @@ export function Hero() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.6 }}
-                className="absolute top-[14%] -right-[10%] md:-right-[8%] z-20 pointer-events-auto"
+                className="absolute -top-5 -right-2 md:-right-6 z-20 pointer-events-auto"
               >
                 <div className="bg-white/85 backdrop-blur-md px-4 py-2.5 rounded-full border border-black/10 flex items-center gap-3 shadow-[0_8px_30px_rgb(0,0,0,0.08)]">
                   <Box size={16} className="text-black" />
@@ -116,7 +116,7 @@ export function Hero() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.7 }}
-                className="absolute bottom-[28%] -left-[12%] md:-left-[10%] z-20 pointer-events-auto"
+                className="absolute -bottom-5 -left-2 md:-left-6 z-20 pointer-events-auto"
               >
                 <div className="bg-white/85 backdrop-blur-md px-4 py-2.5 rounded-full border border-black/10 flex items-center gap-3 shadow-[0_8px_30px_rgb(0,0,0,0.08)]">
                   <Code2 size={16} className="text-black" />
@@ -129,7 +129,7 @@ export function Hero() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.8 }}
-                className="absolute bottom-[22%] -right-[10%] md:-right-[8%] z-20 pointer-events-auto"
+                className="absolute -bottom-5 -right-2 md:-right-6 z-20 pointer-events-auto"
               >
                 <div className="bg-white/85 backdrop-blur-md px-4 py-2.5 rounded-full border border-black/10 flex items-center gap-3 shadow-[0_8px_30px_rgb(0,0,0,0.08)]">
                   <PenTool size={16} className="text-black" />
