@@ -29,9 +29,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${playfair.variable} h-full antialiased`}
-      style={{ colorScheme: "light", scrollBehavior: "smooth" }}
+      style={{ colorScheme: "dark", scrollBehavior: "smooth" }}
     >
-      <body className="min-h-full flex flex-col bg-background text-foreground selection:bg-black/10 selection:text-black cursor-none md:cursor-auto relative">
+      <body className="min-h-full flex flex-col text-foreground selection:bg-white/20 selection:text-white cursor-none md:cursor-auto">
+        <div className="spark s1" aria-hidden="true" />
+        <div className="spark s2" aria-hidden="true" />
+        <div className="spark s3" aria-hidden="true" />
         <CustomCursor />
         <ScrollEffects />
         <div className="relative z-10 flex flex-col flex-grow">

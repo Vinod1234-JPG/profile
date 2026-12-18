@@ -56,9 +56,6 @@ const projects = [
 export function Projects() {
   return (
     <section id="projects" className="py-32 relative bg-transparent overflow-hidden">
-
-      <div className="absolute bottom-0 right-[5%] w-[45vw] h-[45vw] bg-[#a8c6ff] rounded-full mix-blend-multiply filter blur-[120px] opacity-15 pointer-events-none parallax-slow" />
-      
       <div className="container mx-auto px-6 md:px-12 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-8 items-start">
           
@@ -69,20 +66,20 @@ export function Projects() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
             >
-              <span className="text-black/50 text-xs font-bold tracking-[0.2em] uppercase mb-8 block">
+              <span className="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-8 block">
                 03 // SELECTED WORK
               </span>
               
-              <h2 className="text-5xl md:text-6xl lg:text-[72px] font-black tracking-tighter leading-[1.05] mb-8" style={{ fontFamily: "var(--font-playfair)" }}>
-                <span className="text-black block">Real-world</span>
-                <span className="text-black/30 block">solutions.</span>
+              <h2 className="text-5xl md:text-6xl lg:text-[72px] font-black tracking-tighter leading-[1.05] mb-8 drop-shadow-[0_4px_20px_rgba(0,0,0,0.5)]" style={{ fontFamily: "var(--font-playfair)" }}>
+                <span className="text-white block">Real-world</span>
+                <span className="text-white/45 block">solutions.</span>
               </h2>
               
               <div className="flex gap-6 max-w-sm mt-12">
-                <div className="mt-1.5 shrink-0 flex items-center justify-center w-6 h-6 rounded-full border border-black/20 relative">
-                  <div className="w-2 h-2 bg-black rounded-full"></div>
+                <div className="mt-1.5 shrink-0 flex items-center justify-center w-6 h-6 rounded-full border border-white/30 relative">
+                  <div className="w-2 h-2 bg-white rounded-full"></div>
                 </div>
-                <p className="text-base text-black/60 leading-relaxed font-medium">
+                <p className="text-base text-white/75 leading-relaxed font-medium">
                   Platforms, systems, and tools engineered to solve complex operational challenges.
                 </p>
               </div>
@@ -98,7 +95,7 @@ export function Projects() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-100px" }}
                 transition={{ delay: 0.1 * idx }}
-                className="group bg-white/60 backdrop-blur-xl rounded-[24px] border border-black/5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_8px_40px_rgb(0,0,0,0.08)] transition-shadow duration-300 flex flex-col overflow-hidden"
+                className="group bg-white/85 backdrop-blur-xl rounded-[24px] border border-white/40 shadow-[0_8px_30px_rgb(0,0,0,0.12)] hover:shadow-[0_8px_40px_rgb(0,0,0,0.2)] transition-shadow duration-300 flex flex-col overflow-hidden"
               >
                 {/* Image Section (Top) */}
                 {project.image && (

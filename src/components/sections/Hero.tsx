@@ -9,16 +9,8 @@ export function Hero() {
   return (
     <section 
       id="hero" 
-      className="relative min-h-screen flex flex-col justify-center pt-28 md:pt-36 pb-12 overflow-hidden bg-[#fdfdfd]"
+      className="relative min-h-screen flex flex-col justify-center pt-28 md:pt-36 pb-12 overflow-hidden bg-transparent"
     >
-      {/* Massive Vibrant Mesh Gradient Background */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute -top-[10%] -left-[10%] w-[60vw] h-[60vw] bg-[#ffc875] rounded-full mix-blend-multiply filter blur-[100px] opacity-70 animate-blob" />
-        <div className="absolute top-[20%] -right-[10%] w-[50vw] h-[50vw] bg-[#f2a8ff] rounded-full mix-blend-multiply filter blur-[120px] opacity-70 animate-blob animation-delay-2000" />
-        <div className="absolute -bottom-[20%] left-[20%] w-[55vw] h-[55vw] bg-[#ff5e7e] rounded-full mix-blend-multiply filter blur-[130px] opacity-60 animate-blob animation-delay-4000" />
-        <div className="absolute bottom-[10%] right-[10%] w-[45vw] h-[45vw] bg-[#a8c6ff] rounded-full mix-blend-multiply filter blur-[110px] opacity-60 animate-blob animation-delay-6000" />
-      </div>
-
       <div className="container mx-auto px-6 md:px-12 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           
@@ -31,21 +23,21 @@ export function Hero() {
           >
             {/* Greeting */}
             <div className="flex items-center gap-4">
-              <span className="text-sm font-semibold tracking-[0.2em] text-black/60 uppercase">
+              <span className="text-sm font-semibold tracking-[0.2em] text-white/70 uppercase">
                 HELLO, I'M
               </span>
-              <div className="w-12 h-[2px] bg-black/60" />
+              <div className="w-12 h-[2px] bg-white/60" />
             </div>
 
             {/* Main Headline - Serif */}
-            <h1 className="text-6xl sm:text-7xl md:text-[88px] font-black tracking-tighter text-black leading-[1.05]" style={{ fontFamily: "var(--font-playfair)" }}>
+            <h1 className="text-6xl sm:text-7xl md:text-[88px] font-black tracking-tighter text-white leading-[1.05] drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)]" style={{ fontFamily: "var(--font-playfair)" }}>
               Hi, I'm <br className="hidden md:block" />
               Vinod Patel —<br />
-              <span className="text-black/80">I build digital products<br />that make an impact.</span>
+              <span className="text-white/85">I build digital products<br />that make an impact.</span>
             </h1>
 
             {/* Subtext */}
-            <p className="text-lg md:text-xl text-black/70 max-w-xl leading-relaxed font-normal pt-2">
+            <p className="text-lg md:text-xl text-white/80 max-w-xl leading-relaxed font-normal pt-2 drop-shadow-[0_2px_10px_rgba(0,0,0,0.5)]">
               I’m a passionate UI/UX designer and front-end developer who loves turning ideas into meaningful digital experiences. I focus on clean design, smooth interactions and products that solve real problems.
             </p>
 
@@ -55,17 +47,17 @@ export function Hero() {
                 href="#projects"
                 className="flex items-center gap-4 group"
               >
-                <div className="w-16 h-16 rounded-full border border-black flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
-                  <ArrowDownRight size={24} className="text-black" />
+                <div className="w-16 h-16 rounded-full border border-white flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
+                  <ArrowDownRight size={24} className="text-white" />
                 </div>
-                <span className="text-sm font-semibold tracking-widest text-black/60 uppercase group-hover:text-black transition-colors">
+                <span className="text-sm font-semibold tracking-widest text-white/75 uppercase group-hover:text-white transition-colors">
                   View My Work
                 </span>
               </Link>
               
               <Link
                 href="#contact"
-                className="px-8 py-4 rounded-full border-2 border-black/10 bg-transparent hover:bg-black/5 text-black font-semibold text-sm tracking-widest uppercase transition-all duration-300"
+                className="px-8 py-4 rounded-full border-2 border-white/30 bg-black/30 backdrop-blur-sm hover:bg-white/10 text-white font-semibold text-sm tracking-widest uppercase transition-all duration-300"
               >
                 Get In Touch
               </Link>
@@ -82,7 +74,7 @@ export function Hero() {
             <div className="relative w-full max-w-[400px] sm:max-w-[440px] aspect-[3/4] flex items-center justify-center">
               
               {/* Portrait Frame */}
-              <div className="relative z-10 w-full h-full rounded-[36px] overflow-hidden shadow-[0_25px_60px_rgba(0,0,0,0.14)] border border-black/10 bg-white/40 backdrop-blur-sm">
+              <div className="relative z-10 w-full h-full rounded-[36px] overflow-hidden shadow-[0_25px_60px_rgba(0,0,0,0.45)] border border-white/15 bg-black/20 backdrop-blur-sm">
                 <Image 
                   src="/hero-portrait.jpg"
                   alt="Vinod Patel - Chief Product Officer"

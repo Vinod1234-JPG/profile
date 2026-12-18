@@ -8,10 +8,6 @@ import Image from "next/image";
 export function About() {
   return (
     <section id="about" className="py-32 relative bg-transparent overflow-hidden">
-      
-      {/* Subtle background glow for continuity */}
-      <div className="absolute top-1/4 -right-[10%] w-[40vw] h-[40vw] bg-[#ffc875] rounded-full mix-blend-multiply filter blur-[100px] opacity-20 pointer-events-none parallax-slow" />
-
       <div className="container mx-auto px-6 md:px-12 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-8 items-start">
           
@@ -23,25 +19,25 @@ export function About() {
               viewport={{ once: true, margin: "-100px" }}
             >
               {/* Label */}
-              <span className="text-black/50 text-xs font-bold tracking-[0.2em] uppercase mb-8 block">
+              <span className="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-8 block">
                 01 // ABOUT ME
               </span>
               
               {/* Headline - Serif */}
-              <h2 className="text-5xl md:text-6xl lg:text-[72px] font-black tracking-tighter leading-[1.05] mb-8" style={{ fontFamily: "var(--font-playfair)" }}>
-                <span className="text-black block">I don't just write</span>
-                <span className="text-black block mb-2">code.</span>
-                <span className="text-black/30 block">I build systems.</span>
+              <h2 className="text-5xl md:text-6xl lg:text-[72px] font-black tracking-tighter leading-[1.05] mb-8 drop-shadow-[0_4px_20px_rgba(0,0,0,0.5)]" style={{ fontFamily: "var(--font-playfair)" }}>
+                <span className="text-white block">I don't just write</span>
+                <span className="text-white block mb-2">code.</span>
+                <span className="text-white/45 block">I build systems.</span>
               </h2>
               
               {/* Sub-text with UI Accent */}
               <div className="flex gap-6 max-w-sm mt-12">
                 {/* Circular UI Element */}
-                <div className="mt-1.5 shrink-0 flex items-center justify-center w-6 h-6 rounded-full border border-black/20 relative">
-                  <div className="w-2 h-2 bg-black rounded-full"></div>
+                <div className="mt-1.5 shrink-0 flex items-center justify-center w-6 h-6 rounded-full border border-white/30 relative">
+                  <div className="w-2 h-2 bg-white rounded-full"></div>
                 </div>
                 {/* Paragraph */}
-                <p className="text-base text-black/60 leading-relaxed font-medium">
+                <p className="text-base text-white/75 leading-relaxed font-medium">
                   Bridging the gap between engineering and design to create products that scale.
                 </p>
               </div>
@@ -57,7 +53,7 @@ export function About() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ delay: 0.1 }}
-              className="bg-white/60 backdrop-blur-xl rounded-[32px] p-8 md:p-10 md:px-12 border border-black/5 shadow-[0_8px_30px_rgb(0,0,0,0.04)]"
+              className="bg-white/85 backdrop-blur-xl rounded-[32px] p-8 md:p-10 md:px-12 border border-white/40 shadow-[0_8px_30px_rgb(0,0,0,0.12)]"
             >
               <div className="space-y-8">
                 {/* Icon Container */}
@@ -86,7 +82,7 @@ export function About() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ delay: 0.2 }}
-              className="bg-white/60 backdrop-blur-xl rounded-[32px] border border-black/5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col overflow-hidden group"
+              className="bg-white/85 backdrop-blur-xl rounded-[32px] border border-white/40 shadow-[0_8px_30px_rgb(0,0,0,0.12)] flex flex-col overflow-hidden group"
             >
               {/* Image Section */}
               <div className="relative w-full h-48 md:h-64 border-b border-black/5 bg-black/5 overflow-hidden">

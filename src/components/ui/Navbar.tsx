@@ -50,12 +50,12 @@ export function Navbar() {
       transition={{ duration: 0.5, ease: "easeOut" }}
       className={clsx(
         "fixed top-0 inset-x-0 z-50 transition-all duration-300",
-        isScrolled ? "bg-white/70 backdrop-blur-md border-b border-black/5 py-4" : "bg-transparent py-6"
+        isScrolled ? "bg-[#080605]/80 backdrop-blur-md border-b border-white/10 py-4" : "bg-transparent py-6"
       )}
     >
       <div className="container mx-auto px-6 md:px-12 flex items-center justify-between">
         <Link href="/" className="text-2xl font-bold tracking-tight flex items-center">
-          <span className="text-black">V</span><span className="text-black/50">P</span>
+          <span className="text-white">V</span><span className="text-white/60">P</span>
         </Link>
 
         {/* Desktop Nav */}
@@ -64,13 +64,13 @@ export function Navbar() {
             <Link
               key={link.name}
               href={link.href}
-              className="relative text-sm font-medium text-black/60 hover:text-black transition-colors py-2"
+              className="relative text-sm font-medium text-white/75 hover:text-white transition-colors py-2"
             >
               {link.name}
               {activeSection === link.name.toLowerCase() && (
                 <motion.div
                   layoutId="activeSection"
-                  className="absolute -bottom-[1px] left-0 right-0 h-0.5 bg-black"
+                  className="absolute -bottom-[1px] left-0 right-0 h-0.5 bg-white"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ duration: 0.3 }}
@@ -80,16 +80,16 @@ export function Navbar() {
           ))}
           <Link
             href="#contact"
-            className="text-sm font-bold px-5 py-2.5 rounded-full border border-black/10 bg-black text-white hover:bg-black/80 transition-colors flex items-center gap-2"
+            className="text-sm font-bold px-5 py-2.5 rounded-full border border-white/15 bg-white text-black hover:bg-white/90 transition-colors flex items-center gap-2"
           >
-            <span className="w-2 h-2 rounded-full bg-green-400 shadow-[0_0_8px_rgba(74,222,128,0.6)]" />
+            <span className="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_8px_rgba(74,222,128,0.6)]" />
             Available for work
           </Link>
         </nav>
 
         {/* Mobile Nav Toggle */}
         <button
-          className="md:hidden text-black p-2"
+          className="md:hidden text-white p-2"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
         >
           {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -103,7 +103,7 @@ export function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-white/95 backdrop-blur-xl border-b border-black/5 overflow-hidden"
+            className="md:hidden bg-[#080605]/95 backdrop-blur-xl border-b border-white/10 overflow-hidden"
           >
             <div className="flex flex-col px-6 py-4 space-y-4">
               {navLinks.map((link) => (
@@ -111,18 +111,18 @@ export function Navbar() {
                   key={link.name}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="text-lg font-medium text-black/60 hover:text-black transition-colors"
+                  className="text-lg font-medium text-white/75 hover:text-white transition-colors"
                 >
                   {link.name}
                 </Link>
               ))}
-              <div className="pt-4 border-t border-black/5">
+              <div className="pt-4 border-t border-white/10">
                 <Link
                   href="#contact"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-black/10 bg-black text-white font-medium text-sm"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/15 bg-white text-black font-medium text-sm"
                 >
-                  <span className="w-2 h-2 rounded-full bg-green-400 shadow-[0_0_8px_rgba(74,222,128,0.6)]" />
+                  <span className="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_8px_rgba(74,222,128,0.6)]" />
                   Available for work
                 </Link>
               </div>

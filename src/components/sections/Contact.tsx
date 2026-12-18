@@ -34,9 +34,6 @@ export function Contact() {
 
   return (
     <section id="contact" className="py-32 relative bg-transparent overflow-hidden">
-
-      <div className="absolute -bottom-[20%] -left-[10%] w-[50vw] h-[50vw] bg-[#ff5e7e] rounded-full mix-blend-multiply filter blur-[130px] opacity-15 pointer-events-none parallax-slow" />
-      
       <div className="container mx-auto px-6 md:px-12 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-8 items-start">
           
@@ -47,33 +44,33 @@ export function Contact() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
             >
-              <span className="text-black/50 text-xs font-bold tracking-[0.2em] uppercase mb-8 block">
+              <span className="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-8 block">
                 04 // CONTACT
               </span>
               
-              <h2 className="text-5xl md:text-6xl lg:text-[72px] font-black tracking-tighter leading-[1.05] mb-8" style={{ fontFamily: "var(--font-playfair)" }}>
-                <span className="text-black block">Let's build</span>
-                <span className="text-black/30 block">together.</span>
+              <h2 className="text-5xl md:text-6xl lg:text-[72px] font-black tracking-tighter leading-[1.05] mb-8 drop-shadow-[0_4px_20px_rgba(0,0,0,0.5)]" style={{ fontFamily: "var(--font-playfair)" }}>
+                <span className="text-white block">Let's build</span>
+                <span className="text-white/45 block">together.</span>
               </h2>
               
               <div className="flex gap-6 max-w-sm mt-12 mb-12">
-                <div className="mt-1.5 shrink-0 flex items-center justify-center w-6 h-6 rounded-full border border-black/20 relative">
-                  <div className="w-2 h-2 bg-black rounded-full"></div>
+                <div className="mt-1.5 shrink-0 flex items-center justify-center w-6 h-6 rounded-full border border-white/30 relative">
+                  <div className="w-2 h-2 bg-white rounded-full"></div>
                 </div>
-                <p className="text-base text-black/60 leading-relaxed font-medium">
+                <p className="text-base text-white/75 leading-relaxed font-medium">
                   Have an idea, product, or technology problem? Let's talk. Always open to discussing new opportunities.
                 </p>
               </div>
 
-              <a href="mailto:vvinod95792@gmail.com" className="flex items-center gap-4 text-black hover:opacity-70 transition-opacity group w-fit">
-                <div className="w-12 h-12 rounded-xl bg-black/5 border border-black/10 flex items-center justify-center group-hover:bg-black/10 transition-colors">
+              <a href="mailto:vvinod95792@gmail.com" className="flex items-center gap-4 text-white hover:opacity-80 transition-opacity group w-fit">
+                <div className="w-12 h-12 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center group-hover:bg-white/20 transition-colors">
                   <Mail size={20} />
                 </div>
                 <span className="font-semibold text-lg">vvinod95792@gmail.com</span>
               </a>
 
               <div className="flex gap-4 mt-8">
-                <a href="https://github.com/vinodpatel" target="_blank" className="p-3 rounded-xl bg-black/5 border border-black/10 text-black/60 hover:text-black hover:bg-black/10 transition-colors">
+                <a href="https://github.com/vinodpatel" target="_blank" className="p-3 rounded-xl bg-white/10 border border-white/15 text-white/75 hover:text-white hover:bg-white/20 transition-colors">
                   <ExternalLink size={20} />
                 </a>
               </div>
@@ -87,7 +84,7 @@ export function Contact() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ delay: 0.1 }}
-              className="bg-white/60 backdrop-blur-xl rounded-[24px] p-8 md:p-12 border border-black/5 shadow-[0_8px_30px_rgb(0,0,0,0.04)]"
+              className="bg-white/85 backdrop-blur-xl rounded-[24px] p-8 md:p-12 border border-white/40 shadow-[0_8px_30px_rgb(0,0,0,0.12)]"
             >
               <form className="space-y-6" onSubmit={handleSubmit}>
                 {/* Optional settings for FormSubmit */}

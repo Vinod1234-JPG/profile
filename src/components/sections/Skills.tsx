@@ -33,9 +33,6 @@ const skillCategories = [
 export function Skills() {
   return (
     <section id="skills" className="py-32 relative bg-transparent overflow-hidden">
-
-      <div className="absolute top-0 left-[10%] w-[50vw] h-[50vw] bg-[#f2a8ff] rounded-full mix-blend-multiply filter blur-[120px] opacity-15 pointer-events-none parallax-slow" />
-
       <div className="container mx-auto px-6 md:px-12 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-8 items-start">
           
@@ -46,20 +43,20 @@ export function Skills() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
             >
-              <span className="text-black/50 text-xs font-bold tracking-[0.2em] uppercase mb-8 block">
+              <span className="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-8 block">
                 02 // CAPABILITIES
               </span>
               
-              <h2 className="text-5xl md:text-6xl lg:text-[72px] font-black tracking-tighter leading-[1.05] mb-8" style={{ fontFamily: "var(--font-playfair)" }}>
-                <span className="text-black block">Full-stack</span>
-                <span className="text-black/30 block">expertise.</span>
+              <h2 className="text-5xl md:text-6xl lg:text-[72px] font-black tracking-tighter leading-[1.05] mb-8 drop-shadow-[0_4px_20px_rgba(0,0,0,0.5)]" style={{ fontFamily: "var(--font-playfair)" }}>
+                <span className="text-white block">Full-stack</span>
+                <span className="text-white/45 block">expertise.</span>
               </h2>
               
               <div className="flex gap-6 max-w-sm mt-12">
-                <div className="mt-1.5 shrink-0 flex items-center justify-center w-6 h-6 rounded-full border border-black/20 relative">
-                  <div className="w-2 h-2 bg-black rounded-full"></div>
+                <div className="mt-1.5 shrink-0 flex items-center justify-center w-6 h-6 rounded-full border border-white/30 relative">
+                  <div className="w-2 h-2 bg-white rounded-full"></div>
                 </div>
-                <p className="text-base text-black/60 leading-relaxed font-medium">
+                <p className="text-base text-white/75 leading-relaxed font-medium">
                   A comprehensive toolkit spanning from systems architecture to pixel-perfect interface design.
                 </p>
               </div>
@@ -75,7 +72,7 @@ export function Skills() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-100px" }}
                 transition={{ delay: 0.1 * idx }}
-                className="bg-white/60 backdrop-blur-xl rounded-[24px] p-8 md:px-10 border border-black/5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_8px_40px_rgb(0,0,0,0.08)] transition-shadow duration-300"
+                className="bg-white/85 backdrop-blur-xl rounded-[24px] p-8 md:px-10 border border-white/40 shadow-[0_8px_30px_rgb(0,0,0,0.12)] hover:shadow-[0_8px_40px_rgb(0,0,0,0.2)] transition-shadow duration-300"
               >
                 <div className="flex flex-col md:flex-row md:items-start gap-6">
                   <div className="shrink-0 w-12 h-12 rounded-xl bg-black/5 border border-black/10 flex items-center justify-center text-black/60">
