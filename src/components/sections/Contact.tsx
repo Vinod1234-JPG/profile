@@ -4,31 +4,89 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Send, Mail, ExternalLink, CheckCircle2, AlertCircle } from "lucide-react";
 
+const TARGET_EMAIL = "vvinod95792@gmail.com";
+
 export function Contact() {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [feedback, setFeedback] = useState<string | null>(null);
+  const [mailtoHref, setMailtoHref] = useState<string>(`mailto:${TARGET_EMAIL}`);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setStatus("loading");
-    
+    setFeedback(null);
+
     const form = e.currentTarget;
     const formData = new FormData(form);
-    
+    const name = String(formData.get("name") || "").trim();
+    const email = String(formData.get("email") || "").trim();
+    const message = String(formData.get("message") || "").trim();
+    const honey = String(formData.get("_honey") || "").trim();
+
+    if (honey) {
+      setStatus("idle");
+      return;
+    }
+
+    const fallbackUrl = `mailto:${TARGET_EMAIL}?subject=${encodeURIComponent(
+      `New Portfolio Message from ${name}`
+    )}&body=${encodeURIComponent(
+      `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
+    )}`;
+    setMailtoHref(fallbackUrl);
+
     try {
-      const response = await fetch("https://formsubmit.co/ajax/vvinod95792@gmail.com", {
+      const response = await fetch(`https://formsubmit.co/ajax/${TARGET_EMAIL}`, {
         method: "POST",
-        body: formData,
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          message,
+          _replyto: email,
+          _subject: `New Portfolio Message from ${name}`,
+          _captcha: "false",
+          _template: "table",
+        }),
       });
-      
-      if (response.ok) {
+
+      const data = await response.json().catch(() => null);
+      const isSuccess =
+        response.ok &&
+        data &&
+        (data.success === true || data.success === "true");
+
+      if (isSuccess) {
         setStatus("success");
+        setFeedback(`Message delivered to ${TARGET_EMAIL}.`);
         form.reset();
-        setTimeout(() => setStatus("idle"), 5000); // Reset status after 5s
+        setTimeout(() => {
+          setStatus("idle");
+          setFeedback(null);
+        }, 6000);
       } else {
         setStatus("error");
+        const serverMsg =
+          data && typeof data.message === "string" ? data.message : "";
+        if (serverMsg.toLowerCase().includes("activat")) {
+          setFeedback(
+            `FormSubmit needs 1-time activation: check ${TARGET_EMAIL} (including Spam) and click "Activate Form", or send via your email app below.`
+          );
+        } else {
+          setFeedback(
+            serverMsg ||
+              "Could not deliver automatically right now. You can send your message directly via your email app below."
+          );
+        }
       }
-    } catch (err) {
+    } catch {
       setStatus("error");
+      setFeedback(
+        "Network blocked the direct form request. Click below to send directly via your email app."
+      );
     }
   };
 
@@ -87,10 +145,15 @@ export function Contact() {
               className="bg-white/85 backdrop-blur-xl rounded-[24px] p-8 md:p-12 border border-white/40 shadow-[0_8px_30px_rgb(0,0,0,0.12)]"
             >
               <form className="space-y-6" onSubmit={handleSubmit}>
-                {/* Optional settings for FormSubmit */}
-                <input type="hidden" name="_subject" value="New message from Portfolio!" />
-                <input type="hidden" name="_captcha" value="false" />
-                <input type="hidden" name="_template" value="table" />
+                {/* Honeypot field to reduce bot spam */}
+                <input
+                  type="text"
+                  name="_honey"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  className="hidden"
+                  aria-hidden="true"
+                />
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
@@ -166,6 +229,27 @@ export function Contact() {
                     </>
                   )}
                 </button>
+
+                {feedback && (
+                  <div
+                    className={`rounded-xl px-4 py-3 text-sm font-medium flex flex-col gap-3 ${
+                      status === "success"
+                        ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
+                        : "bg-red-50 text-red-800 border border-red-200"
+                    }`}
+                  >
+                    <p>{feedback}</p>
+                    {status === "error" && (
+                      <a
+                        href={mailtoHref}
+                        className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-black text-white text-xs font-bold uppercase tracking-wider hover:bg-black/80 transition-colors w-fit"
+                      >
+                        <Mail size={14} />
+                        Open in Email App ({TARGET_EMAIL})
+                      </a>
+                    )}
+                  </div>
+                )}
               </form>
             </motion.div>
           </div>
