@@ -4,6 +4,8 @@ import { Hero } from "@/components/sections/Hero";
 import { About } from "@/components/sections/About";
 import { Skills } from "@/components/sections/Skills";
 import { Projects } from "@/components/sections/Projects";
+import { Vovalyx } from "@/components/sections/Vovalyx";
+import { HiringBanner } from "@/components/vovalyx/HiringBanner";
 import { Contact } from "@/components/sections/Contact";
 
 export default function Home() {
@@ -25,6 +27,10 @@ export default function Home() {
         <div className="snap-section">
           <Projects />
         </div>
+        <div className="snap-section">
+          <Vovalyx />
+        </div>
+        <HiringBanner />
         <div className="snap-section">
           <Contact />
         </div>

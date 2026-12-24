@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Send, Mail, ExternalLink, CheckCircle2, AlertCircle } from "lucide-react";
+import { Send, Mail, ExternalLink, CheckCircle2, AlertCircle, ArrowUpRight } from "lucide-react";
+import { VOVALYX_LINKS } from "@/data/vovalyx";
 
 const TARGET_EMAIL = "vvinod95792@gmail.com";
 
@@ -103,7 +104,7 @@ export function Contact() {
               viewport={{ once: true, margin: "-100px" }}
             >
               <span className="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-8 block">
-                04 // CONTACT
+                05 // CONTACT
               </span>
               
               <h2 className="text-5xl md:text-6xl lg:text-[72px] font-black tracking-tighter leading-[1.05] mb-8 drop-shadow-[0_4px_20px_rgba(0,0,0,0.5)]" style={{ fontFamily: "var(--font-playfair)" }}>
@@ -132,6 +133,19 @@ export function Contact() {
                   <ExternalLink size={20} />
                 </a>
               </div>
+
+              <p className="mt-10 text-base text-white/75 font-medium">
+                Need a team, not just me?{" "}
+                <a
+                  href={VOVALYX_LINKS.contact}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-bold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white transition-colors"
+                >
+                  Send a brief to Vovalyx
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                </a>
+              </p>
             </motion.div>
           </div>
 

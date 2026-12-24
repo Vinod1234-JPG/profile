@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight, LineChart, BookOpen } from "lucide-react";
 import Link from "next/link";
-import Image from "next/image";
+import { VOVALYX_LINKS, me } from "@/data/vovalyx";
 
 export function About() {
   return (
@@ -76,7 +76,7 @@ export function About() {
               </div>
             </motion.div>
 
-            {/* Card 2: YVB&Co */}
+            {/* Card 2: Vovalyx */}
             <motion.div 
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -86,12 +86,20 @@ export function About() {
             >
               {/* Image Section */}
               <div className="relative w-full h-48 md:h-64 border-b border-black/5 bg-black/5 overflow-hidden">
-                <Image 
-                  src="/about/yvb-co.png" 
-                  alt="YVB&Co"
-                  fill
-                  className="object-cover object-top group-hover:scale-105 transition-transform duration-700"
-                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#120a06] bg-[radial-gradient(circle_at_50%_120%,rgba(255,121,46,0.55),transparent_65%)] group-hover:scale-105 transition-transform duration-700"
+                >
+                  <span
+                    className="text-5xl md:text-7xl font-black tracking-tighter text-white"
+                    style={{ fontFamily: "var(--font-playfair)" }}
+                  >
+                    VOVALYX
+                  </span>
+                  <span className="text-[10px] md:text-xs font-semibold tracking-[0.2em] text-orange-300">
+                    ENGINEER YOUR VISION.
+                  </span>
+                </div>
               </div>
 
               {/* Content Section */}
@@ -103,13 +111,13 @@ export function About() {
                       <LineChart size={20} strokeWidth={1.5} />
                     </div>
                     <div>
-                      <h3 className="text-lg font-bold text-black tracking-tight">YVB&Co</h3>
-                      <p className="text-[10px] text-orange-600 uppercase tracking-widest font-bold mt-1">Partner Studio</p>
+                      <h3 className="text-lg font-bold text-black tracking-tight">Vovalyx</h3>
+                      <p className="text-[10px] text-orange-600 uppercase tracking-widest font-bold mt-1">Co-Founder</p>
                     </div>
                   </div>
                   {/* Role Badge */}
                   <div className="px-4 py-2 rounded-full border border-black/10 bg-transparent text-xs text-black/60 font-semibold">
-                    Role: COP
+                    Role: {me.role}
                   </div>
                 </div>
                 
@@ -119,11 +127,11 @@ export function About() {
                   </h4>
                   
                   <p className="text-black/70 text-base leading-[1.8] mb-8 font-normal">
-                    YVB&Co is an independent technology studio based in India. We're a team of six engineers and designers building websites, apps, ERP systems, and tools around the way businesses actually work.
+                    Vovalyx is an independent technology studio based in India, building everywhere. We&apos;re a team of six building custom software, products and systems around the way a business actually works — not the other way around.
                   </p>
                   
                   <Link
-                    href="https://yvb-co.vercel.app/"
+                    href={VOVALYX_LINKS.site}
                     target="_blank"
                     className="inline-flex items-center gap-2 text-sm font-bold text-black hover:opacity-70 transition-opacity group/link"
                   >

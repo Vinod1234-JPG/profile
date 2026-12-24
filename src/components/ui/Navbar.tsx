@@ -1,22 +1,29 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- the home page is static HTML (public/home.html), so <Link> cannot open it */
 "use client";
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import Link from "next/link";
+import { usePathname } from "next/navigation";
 import clsx from "clsx";
 
 const navLinks = [
-  { name: "Home", href: "#hero" },
-  { name: "About", href: "#about" },
-  { name: "Projects", href: "#projects" },
-  { name: "Contact", href: "#contact" },
+  { name: "Home", href: "/#home" },
+  { name: "About", href: "/#about" },
+  { name: "Projects", href: "/#work" },
+  { name: "Vovalyx", href: "/vovalyx" },
+  { name: "Contact", href: "/#contact" },
 ];
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
+  const pathname = usePathname();
+  const isActive = (name: string) =>
+    pathname === "/vovalyx"
+      ? name === "Vovalyx"
+      : activeSection === name.toLowerCase();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -54,20 +61,20 @@ export function Navbar() {
       )}
     >
       <div className="container mx-auto px-6 md:px-12 flex items-center justify-between">
-        <Link href="/" className="text-2xl font-bold tracking-tight flex items-center">
+        <a href="/" className="text-2xl font-bold tracking-tight flex items-center">
           <span className="text-white">V</span><span className="text-white/60">P</span>
-        </Link>
+        </a>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-10">
+        <nav className="hidden md:flex items-center gap-6 lg:gap-10">
           {navLinks.map((link) => (
-            <Link
+            <a
               key={link.name}
               href={link.href}
               className="relative text-sm font-medium text-white/75 hover:text-white transition-colors py-2"
             >
               {link.name}
-              {activeSection === link.name.toLowerCase() && (
+              {isActive(link.name) && (
                 <motion.div
                   layoutId="activeSection"
                   className="absolute -bottom-[1px] left-0 right-0 h-0.5 bg-white"
@@ -76,15 +83,15 @@ export function Navbar() {
                   transition={{ duration: 0.3 }}
                 />
               )}
-            </Link>
+            </a>
           ))}
-          <Link
-            href="#contact"
+          <a
+            href="/#contact"
             className="text-sm font-bold px-5 py-2.5 rounded-full border border-white/15 bg-white text-black hover:bg-white/90 transition-colors flex items-center gap-2"
           >
             <span className="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_8px_rgba(74,222,128,0.6)]" />
             Available for work
-          </Link>
+          </a>
         </nav>
 
         {/* Mobile Nav Toggle */}
@@ -107,24 +114,24 @@ export function Navbar() {
           >
             <div className="flex flex-col px-6 py-4 space-y-4">
               {navLinks.map((link) => (
-                <Link
+                <a
                   key={link.name}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
                   className="text-lg font-medium text-white/75 hover:text-white transition-colors"
                 >
                   {link.name}
-                </Link>
+                </a>
               ))}
               <div className="pt-4 border-t border-white/10">
-                <Link
-                  href="#contact"
+                <a
+                  href="/#contact"
                   onClick={() => setMobileMenuOpen(false)}
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/15 bg-white text-black font-medium text-sm"
                 >
                   <span className="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_8px_rgba(74,222,128,0.6)]" />
                   Available for work
-                </Link>
+                </a>
               </div>
             </div>
           </motion.div>
