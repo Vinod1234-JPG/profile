@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Playfair_Display } from "next/font/google";
 import "./globals.css";
-import { CustomCursor } from "@/components/ui/CustomCursor";
-import { ScrollEffects } from "@/components/ui/ScrollEffects";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -20,7 +18,7 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Vinod Patel | Portfolio",
+  title: "Vinod Patel | Chief Product Officer",
   description: "Designer • Developer • Founder",
 };
 
@@ -33,11 +31,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       style={{ colorScheme: "dark", scrollBehavior: "smooth" }}
     >
       <body className="min-h-full flex flex-col text-foreground selection:bg-white/20 selection:text-white cursor-none md:cursor-auto">
-        <div className="spark s1" aria-hidden="true" />
-        <div className="spark s2" aria-hidden="true" />
-        <div className="spark s3" aria-hidden="true" />
-        <CustomCursor />
-        <ScrollEffects />
         <div className="relative z-10 flex flex-col flex-grow">
           {children}
         </div>

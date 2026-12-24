@@ -1,28 +1,28 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- the home page is static HTML (public/home.html), so <Link> cannot open it */
 import type { Metadata } from "next";
-import clsx from "clsx";
-import { Mail } from "lucide-react";
-import { Navbar } from "@/components/ui/Navbar";
-import { Footer } from "@/components/ui/Footer";
-import {
-  CardLink,
-  ExternalButton,
-  Reveal,
-  SectionHeader,
-} from "@/components/vovalyx/primitives";
-import { cardClass } from "@/components/vovalyx/styles";
-import { FounderIntro } from "@/components/vovalyx/FounderIntro";
-import { PillarCards } from "@/components/vovalyx/PillarCards";
-import { FoundingTeam } from "@/components/vovalyx/FoundingTeam";
-import { HiringBanner } from "@/components/vovalyx/HiringBanner";
+import { Instrument_Serif, Urbanist } from "next/font/google";
+import { LitText } from "@/components/vovalyx/LitText";
 import { Solutions } from "@/components/vovalyx/Solutions";
 import {
   VOVALYX_LINKS,
+  culture,
+  founders,
   me,
+  pillars,
   process,
   products,
   services,
   stats,
 } from "@/data/vovalyx";
+import "./vovalyx.css";
+
+const urbanist = Urbanist({ subsets: ["latin"], variable: "--font-urbanist" });
+const instrument = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: "italic",
+  variable: "--font-instrument",
+});
 
 export const metadata: Metadata = {
   title: "Vovalyx — Vinod Patel, Co-Founder",
@@ -30,183 +30,241 @@ export const metadata: Metadata = {
     "Vinod Patel is CPO & QA Lead and one of six co-founders of Vovalyx, an independent technology studio from Mysuru, India.",
 };
 
+function Out({
+  href,
+  className,
+  label,
+  children,
+}: {
+  href: string;
+  className?: string;
+  label?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={className} aria-label={label}>
+      {children}&nbsp;↗
+    </a>
+  );
+}
+
 export default function VovalyxPage() {
   return (
-    <>
-      <Navbar />
-      <main className="flex flex-col flex-grow bg-[#080605]/60">
-        {/* About Vovalyx */}
-        <section id="about-vovalyx" className="pt-36 md:pt-44 pb-24 relative">
-          <div className="container mx-auto px-6 md:px-12">
-            <Reveal>
-              <span className="text-white/60 text-xs font-bold tracking-[0.2em] uppercase mb-8 block">
-                01 // The studio
-              </span>
-              <h1
-                className="text-[15vw] md:text-[120px] lg:text-[160px] font-black tracking-tighter leading-[0.95] text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)]"
-                style={{ fontFamily: "var(--font-playfair)" }}
-              >
-                VOVALYX
-              </h1>
-              <p className="text-base md:text-xl font-semibold tracking-[0.2em] text-orange-300 mt-6">
-                ENGINEER YOUR VISION.
-              </p>
-            </Reveal>
+    <div className={`vx ${urbanist.variable} ${instrument.variable}`}>
+      <nav aria-label="Main">
+        <a className="logo" href="/">Vinod Patel</a>
+        <div>
+          <a className="x" href="/">Home</a>
+          <a href="/#about">About</a>
+          <a className="x" href="/#skills">Skills</a>
+          <a href="/#work">Work</a>
+          <a className="x" href="/#play">Play</a>
+          <a className="on" href="/vovalyx" aria-current="page">Vovalyx</a>
+          <a href="/#contact">Contact</a>
+        </div>
+      </nav>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 mt-14">
-              <Reveal>
-                <p className="text-lg md:text-xl text-white/85 leading-relaxed">
-                  Vovalyx is an independent technology studio based in India,
-                  building everywhere. We&apos;re a team of six building custom
-                  software, products and systems around the way a business
-                  actually works — not the other way around.
-                </p>
-                <div className="flex flex-wrap gap-4 mt-10">
-                  <ExternalButton href={VOVALYX_LINKS.site}>Visit vovalyx.in</ExternalButton>
-                  <ExternalButton href={VOVALYX_LINKS.contact} variant="outline">
-                    Start a project
-                  </ExternalButton>
+      <main>
+        <section className="hero">
+          <div className="w">
+            <h1>VOVALYX</h1>
+            <p className="tag">ENGINEER YOUR <em>VISION.</em></p>
+            <div className="two">
+              <div>
+                <LitText>
+                  {"Vovalyx is an independent technology studio based in India, building everywhere. We're a team of six building custom software, products and systems around the way a business actually works — not the other way around."}
+                </LitText>
+                <div className="btns">
+                  <Out href={VOVALYX_LINKS.site} className="btn hot">Visit vovalyx.in</Out>
+                  <Out href={VOVALYX_LINKS.contact} className="btn">Start a project</Out>
                 </div>
-              </Reveal>
-              <Reveal delay={0.1} className="lg:border-l lg:border-white/15 lg:pl-16">
-                <h2 className="text-lg font-bold text-white mb-4 tracking-tight">
-                  Why we started
-                </h2>
-                <p className="text-base text-white/75 leading-[1.8]">
-                  Off-the-shelf software makes you change how you work. We think
-                  it should be the other way around. Vovalyx turns the complex,
-                  manual and disconnected parts of an operation into clear
-                  systems people want to use.
+              </div>
+              <div>
+                <h3>Why we <em>started</em></h3>
+                <p className="dim" style={{ marginTop: 14 }}>
+                  Off-the-shelf software makes you change how you work. We think it
+                  should be the other way around. Vovalyx turns the complex, manual
+                  and disconnected parts of an operation into clear systems people
+                  want to use.
                 </p>
-              </Reveal>
+              </div>
             </div>
-
-            <dl className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-20">
-              {stats.map((stat, idx) => (
-                <Reveal
-                  key={stat.label}
-                  delay={0.1 * idx}
-                  className={clsx(cardClass, "p-6 md:p-8 flex flex-col-reverse justify-end gap-3")}
-                >
-                  <dt className="text-sm font-semibold text-black/70 leading-snug">
-                    {stat.label}
-                  </dt>
-                  <dd className="text-4xl md:text-5xl font-black tracking-tighter text-black">
-                    {stat.value}
-                  </dd>
-                </Reveal>
+            <dl className="stats">
+              {stats.map((stat) => (
+                <div key={stat.label}>
+                  <dt>{stat.label}</dt>
+                  <dd>{stat.value}</dd>
+                </div>
               ))}
             </dl>
           </div>
         </section>
 
-        {/* Co-founder & founding team */}
-        <section id="co-founder" className="py-24 md:py-32 relative">
-          <div className="container mx-auto px-6 md:px-12">
-            <SectionHeader label="02 // Co-Founder" title={me.name} accent={me.role}>
-              <FounderIntro />
-            </SectionHeader>
-            <PillarCards />
-            <FoundingTeam />
-          </div>
-        </section>
-
-        {/* What we build & how we work */}
-        <section id="what-we-build" className="py-24 md:py-32 relative">
-          <div className="container mx-auto px-6 md:px-12">
-            <SectionHeader label="03 // Services" title="What" accent="we build." />
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {services.map((service, idx) => (
-                <Reveal key={service.id} delay={0.1 * (idx % 2)} className={clsx(cardClass, "p-8 md:p-10")}>
-                  <span className="text-xs font-bold text-orange-700 tracking-widest">
-                    {service.id}
-                  </span>
-                  <h3 className="text-2xl font-bold text-black tracking-tight mt-4 mb-3">
-                    {service.title}
-                  </h3>
-                  <p className="text-base text-black/70 leading-relaxed">
-                    {service.description}
-                  </p>
-                </Reveal>
+        <section id="co-founder">
+          <div className="w">
+            <div className="two">
+              <h2>Co-founder</h2>
+              <p className="dim">
+                I&apos;m one of{" "}
+                <a href={VOVALYX_LINKS.site} target="_blank" rel="noopener noreferrer" style={{ color: "var(--ink)", fontWeight: 700, textDecoration: "underline" }}>
+                  six co-founders of Vovalyx
+                </a>{" "}
+                — an independent technology studio from Mysuru building custom
+                software, products and systems around the way institutions and
+                businesses actually work. Everyone on the founding team codes. Our
+                platforms run in production every day.
+              </p>
+            </div>
+            <div className="three">
+              {pillars.map((pillar) => (
+                <div key={pillar.tag}>
+                  <h3>{pillar.tag} <em>{pillar.title}</em></h3>
+                  <p>{pillar.description}</p>
+                </div>
               ))}
             </div>
 
-            <Reveal className="mt-24 mb-10">
-              <h2
-                className="text-4xl md:text-5xl font-black tracking-tighter text-white"
-                style={{ fontFamily: "var(--font-playfair)" }}
-              >
-                How we work
-              </h2>
-            </Reveal>
-            <ol className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-              {process.map((step, idx) => (
-                <li key={step.id}>
-                  <Reveal delay={0.1 * idx} className="border-t border-white/30 pt-6">
-                    <span className="text-xs font-bold text-orange-300 tracking-widest">
-                      {step.id}
-                    </span>
-                    <h3 className="text-xl font-bold text-white tracking-tight mt-4 mb-3">
-                      {step.title}
-                    </h3>
-                    <p className="text-base text-white/75 leading-relaxed">
-                      {step.description}
-                    </p>
-                  </Reveal>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        {/* Shipped products */}
-        <section id="products" className="py-24 md:py-32 relative">
-          <div className="container mx-auto px-6 md:px-12">
-            <SectionHeader label="04 // Products" title="Shipped" accent="products." />
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {products.map((product, idx) => (
-                <Reveal
-                  key={product.title}
-                  delay={0.1 * (idx % 3)}
-                  className={clsx(cardClass, "p-8 flex flex-col")}
-                >
-                  <span className="px-3 py-1 rounded-full bg-black/5 text-xs font-bold text-black/70 w-fit mb-6">
-                    {product.category}
-                  </span>
-                  <h3 className="text-2xl font-bold text-black tracking-tight mb-3">
-                    {product.title}
-                  </h3>
-                  <p className="text-base text-black/70 leading-relaxed flex-grow">
-                    {product.description}
-                  </p>
-                  {product.link && (
-                    <div className="mt-8">
-                      <CardLink href={product.link} label="View product" subject={product.title} />
+            <h3 className="big" style={{ marginTop: "clamp(56px,8vw,110px)" }}>
+              The founding <em>team</em>
+            </h3>
+            <p className="dim" style={{ marginTop: 12 }}>
+              Six people, one standard. Everyone on the founding team writes code.
+            </p>
+            <div className="cards">
+              {founders.map((founder) => {
+                const isMe = founder.name === me.name;
+                return (
+                  <article key={founder.id} className={isMe ? "card me" : "card"}>
+                    <div className="t">
+                      <span>{founder.initials}</span>
+                      <span>{founder.id}</span>
                     </div>
-                  )}
-                </Reveal>
+                    <h3>{founder.name}</h3>
+                    <b>{founder.role}</b>
+                    <p>{founder.bio}</p>
+                    {isMe ? (
+                      <span className="here">You are here <i /></span>
+                    ) : (
+                      <Out href={founder.link} label={`${founder.linkLabel}: ${founder.name}`}>
+                        {founder.linkLabel}
+                      </Out>
+                    )}
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        <section id="what-we-build">
+          <div className="w">
+            <h2>What we build</h2>
+            <div className="rows">
+              {services.map((service) => (
+                <div key={service.id}>
+                  <span className="n">{service.id}</span>
+                  <h3>{service.title}</h3>
+                  <p>{service.description}</p>
+                </div>
+              ))}
+            </div>
+            <h3 className="big" style={{ marginTop: "clamp(56px,8vw,110px)" }}>
+              How we <em>work</em>
+            </h3>
+            <div className="three steps">
+              {process.map((step) => (
+                <div key={step.id}>
+                  <span>{step.id}</span>
+                  <h3>{step.title}</h3>
+                  <p>{step.description}</p>
+                </div>
               ))}
             </div>
           </div>
         </section>
 
-        <Solutions />
-        <HiringBanner showCulture />
+        <section id="products">
+          <div className="w">
+            <h2>Shipped products</h2>
+            <div className="cards">
+              {products.map((product) => (
+                <article key={product.title} className="card">
+                  <h3>{product.title}</h3>
+                  <b>{product.category}</b>
+                  <p>{product.description}</p>
+                  {product.link && (
+                    <Out href={product.link} label={`Open ${product.title}`}>Open {product.title}</Out>
+                  )}
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
 
-        <section className="pt-8 pb-24 relative">
-          <Reveal className="container mx-auto px-6 md:px-12 flex flex-col sm:flex-row sm:items-center gap-4 text-white/75 font-medium">
-            <span>Want to reach me at Vovalyx?</span>
-            <a
-              href={`mailto:${me.email}`}
-              className="inline-flex items-center gap-2 font-semibold text-white hover:opacity-80 transition-opacity"
-            >
-              <Mail size={18} aria-hidden="true" />
-              {me.email}
-            </a>
-          </Reveal>
+        <section id="solutions">
+          <div className="w">
+            <h2>Software we&apos;ve built</h2>
+            <p className="dim" style={{ marginTop: 20, maxWidth: "68ch" }}>
+              <strong style={{ color: "var(--ink)" }}>
+                16 Types of business software delivered with Vovalyx.
+              </strong>{" "}
+              Beyond the products above, the Vovalyx team has designed and shipped
+              software across almost every kind of business system — built around
+              how each client actually works. Client names stay confidential.
+            </p>
+            <Solutions />
+            <div className="cta">
+              <h3 className="big">Need one of these — <em>or something new?</em></h3>
+              <Out href={VOVALYX_LINKS.contact} className="btn hot">Start a project</Out>
+            </div>
+          </div>
+        </section>
+
+        <section id="open-roles">
+          <div className="w">
+            <div className="hire">
+              <div className="cta">
+                <div>
+                  <h3 className="big">Vovalyx is <em>hiring.</em></h3>
+                  <b>Open roles — remote across India.</b>
+                  <p>
+                    Engineering, design and internships — remote across India. Work
+                    directly with the founders and ship to production. No whiteboard
+                    puzzles.
+                  </p>
+                </div>
+                <Out href={VOVALYX_LINKS.careers} className="btn">See open roles</Out>
+              </div>
+              <div className="three">
+                {culture.map((item) => (
+                  <div key={item.id}>
+                    <span>{item.id}</span>
+                    <h3>{item.title}</h3>
+                    <p>{item.description}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
         </section>
       </main>
-      <Footer />
-    </>
+
+      <footer>
+        <div className="w">
+          <div>
+            <b>Vinod Patel</b>
+            {me.role}, Vovalyx
+            <a href={`mailto:${me.email}`}>{me.email}</a>
+          </div>
+          <div>
+            <b>Studio</b>
+            <Out href={VOVALYX_LINKS.site}>vovalyx.in</Out>
+            <Out href={VOVALYX_LINKS.contact}>Start a project</Out>
+            <Out href={VOVALYX_LINKS.careers}>Open roles</Out>
+          </div>
+          <span>© {new Date().getFullYear()} Vinod Patel</span>
+        </div>
+      </footer>
+    </div>
   );
 }
